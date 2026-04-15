@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DeepShield AI — Deepfake Detection System</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    /* ── Hero ── */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      padding: 2rem;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 860px;
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 4px;
+      color: var(--cyan);
+      text-transform: uppercase;
+      margin-bottom: 1.5rem;
+      padding: 0.4rem 1.2rem;
+      border: 1px solid rgba(0,245,255,0.25);
+      border-radius: 30px;
+      background: rgba(0,245,255,0.04);
+      animation: fade-up 0.8s ease both;
+    }
+
+    .hero-eyebrow::before {
+      content: '';
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--cyan);
+      box-shadow: 0 0 8px var(--cyan);
+      animation: blink 1.5s ease infinite;
+    }
+
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.3; }
+    }
+
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.4rem, 7vw, 5.5rem);
+      font-weight: 900;
+      line-height: 1.05;
+      margin-bottom: 1rem;
+      letter-spacing: -1px;
+      animation: fade-up 0.8s ease 0.15s both;
+    }
+
+    .hero-title .line1 {
+      display: block;
+      background: linear-gradient(135deg, #fff 20%, rgba(255,255,255,0.7) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-title .line2 {
+      display: block;
+      background: linear-gradient(135deg, var(--cyan), var(--blue), var(--purple));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      filter: drop-shadow(0 0 30px rgba(0,245,255,0.4));
+    }
+
+    .hero-subtitle {
+      font-size: clamp(1rem, 2.5vw, 1.35rem);
+      font-weight: 500;
+      color: var(--text-secondary);
+      margin-bottom: 2.5rem;
+      letter-spacing: 1px;
+      animation: fade-up 0.8s ease 0.3s both;
+    }
+
+    .hero-subtitle span {
+      color: var(--cyan);
+      font-family: var(--font-mono);
+    }
+
+    .hero-actions {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+      animation: fade-up 0.8s ease 0.45s both;
+    }
+
+    .hero-stats {
+      display: flex;
+      justify-content: center;
+      gap: 3rem;
+      margin-top: 4rem;
+      animation: fade-up 0.8s ease 0.6s both;
+    }
+
+    .hero-stat {
+      text-align: center;
+    }
+
+    .hero-stat-num {
+      font-family: var(--font-display);
+      font-size: 2rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, var(--cyan), var(--blue));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-stat-label {
+      font-size: 0.75rem;
+      font-family: var(--font-mono);
+      letter-spacing: 2px;
+      color: var(--text-muted);
+      text-transform: uppercase;
+    }
+
+    /* Rings decoration */
+    .hero-rings {
+      position: absolute;
+      width: 700px; height: 700px;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .ring {
+      position: absolute;
+      border-radius: 50%;
+      border: 1px solid rgba(0,245,255,0.08);
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+    }
+
+    .ring:nth-child(1) { width: 300px; height: 300px; animation: ring-pulse 4s ease infinite; }
+    .ring:nth-child(2) { width: 500px; height: 500px; animation: ring-pulse 4s ease 1.3s infinite; border-color: rgba(168,85,247,0.06); }
+    .ring:nth-child(3) { width: 700px; height: 700px; animation: ring-pulse 4s ease 2.6s infinite; border-color: rgba(0,102,255,0.05); }
+
+    @keyframes ring-pulse {
+      0%, 100% { opacity: 0.4; transform: translate(-50%, -50%) scale(1); }
+      50% { opacity: 0.8; transform: translate(-50%, -50%) scale(1.02); }
+    }
+
+    @keyframes fade-up {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── Features ── */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+
+    .feature-card {
+      padding: 2rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .feature-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      opacity: 0;
+      transition: var(--transition);
+    }
+
+    .feature-card:hover::before { opacity: 1; }
+
+    .feature-card:nth-child(1)::before { background: linear-gradient(90deg, transparent, var(--cyan), transparent); box-shadow: 0 0 10px var(--cyan); }
+    .feature-card:nth-child(2)::before { background: linear-gradient(90deg, transparent, var(--purple), transparent); box-shadow: 0 0 10px var(--purple); }
+    .feature-card:nth-child(3)::before { background: linear-gradient(90deg, transparent, var(--green), transparent); box-shadow: 0 0 10px var(--green); }
+    .feature-card:nth-child(4)::before { background: linear-gradient(90deg, transparent, var(--blue), transparent); box-shadow: 0 0 10px var(--blue); }
+    .feature-card:nth-child(5)::before { background: linear-gradient(90deg, transparent, var(--orange), transparent); box-shadow: 0 0 10px var(--orange); }
+    .feature-card:nth-child(6)::before { background: linear-gradient(90deg, transparent, var(--red), transparent); box-shadow: 0 0 10px var(--red); }
+
+    .feature-icon {
+      width: 56px; height: 56px;
+      border-radius: 14px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.5rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .feature-icon-cyan { background: rgba(0,245,255,0.1); border: 1px solid rgba(0,245,255,0.2); }
+    .feature-icon-purple { background: rgba(168,85,247,0.1); border: 1px solid rgba(168,85,247,0.2); }
+    .feature-icon-green { background: rgba(0,255,136,0.1); border: 1px solid rgba(0,255,136,0.2); }
+    .feature-icon-blue { background: rgba(0,102,255,0.1); border: 1px solid rgba(0,102,255,0.2); }
+    .feature-icon-orange { background: rgba(255,140,0,0.1); border: 1px solid rgba(255,140,0,0.2); }
+    .feature-icon-red { background: rgba(255,51,102,0.1); border: 1px solid rgba(255,51,102,0.2); }
+
+    .feature-title {
+      font-family: var(--font-display);
+      font-size: 0.9rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      margin-bottom: 0.6rem;
+      color: var(--text-primary);
+    }
+
+    .feature-desc {
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+      line-height: 1.65;
+    }
+
+    /* ── How It Works ── */
+    .how-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0;
+      position: relative;
+    }
+
+    .how-grid::before {
+      content: '';
+      position: absolute;
+      top: 60px; left: 16.67%; right: 16.67%;
+      height: 1px;
+      background: linear-gradient(90deg, var(--cyan), var(--purple), var(--green));
+      opacity: 0.4;
+      z-index: 0;
+    }
+
+    .how-step {
+      padding: 2rem 1.5rem;
+      text-align: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    .step-num {
+      width: 64px; height: 64px;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 1.5rem;
+      font-family: var(--font-display);
+      font-size: 1.3rem;
+      font-weight: 800;
+      position: relative;
+    }
+
+    .step-num::before {
+      content: '';
+      position: absolute;
+      inset: -3px;
+      border-radius: 50%;
+      background: conic-gradient(var(--cyan), var(--blue), var(--purple), var(--cyan));
+      z-index: -1;
+      animation: rotate 4s linear infinite;
+    }
+
+    .step-num::after {
+      content: '';
+      position: absolute;
+      inset: 2px;
+      border-radius: 50%;
+      background: var(--bg-secondary);
+      z-index: -1;
+    }
+
+    @keyframes rotate {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .step-num-1 { background: var(--bg-secondary); color: var(--cyan); }
+    .step-num-2 { background: var(--bg-secondary); color: var(--purple); }
+    .step-num-3 { background: var(--bg-secondary); color: var(--green); }
+
+    .step-title {
+      font-family: var(--font-display);
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      margin-bottom: 0.75rem;
+    }
+
+    .step-desc {
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+      line-height: 1.65;
+    }
+
+    /* ── CTA Banner ── */
+    .cta-banner {
+      background: linear-gradient(135deg, rgba(0,102,255,0.1), rgba(0,245,255,0.05), rgba(168,85,247,0.1));
+      border: 1px solid rgba(0,245,255,0.15);
+      border-radius: var(--radius-lg);
+      padding: 4rem 3rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cta-banner::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 50% 50%, rgba(0,245,255,0.04), transparent 70%);
+    }
+
+    .cta-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.5rem, 4vw, 2.5rem);
+      font-weight: 800;
+      margin-bottom: 1rem;
+      color: var(--text-primary);
+    }
+
+    .cta-title span { color: var(--cyan); }
+
+    .cta-desc {
+      color: var(--text-secondary);
+      font-size: 1rem;
+      max-width: 500px;
+      margin: 0 auto 2rem;
+    }
+
+    /* ── accuracy meter ── */
+    .accuracy-strip {
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      border-radius: 12px;
+      padding: 1.5rem 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2rem;
+      margin-bottom: 2rem;
+    }
+
+    .accuracy-label {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      letter-spacing: 2px;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .accuracy-bar-wrap {
+      flex: 1;
+      background: rgba(255,255,255,0.05);
+      border-radius: 999px;
+      height: 6px;
+      overflow: hidden;
+    }
+
+    .accuracy-bar {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--blue), var(--cyan));
+      box-shadow: 0 0 10px var(--cyan);
+      transition: width 2s ease;
+    }
+
+    .accuracy-value {
+      font-family: var(--font-display);
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--cyan);
+      white-space: nowrap;
+    }
+
+    @media (max-width: 768px) {
+      .features-grid { grid-template-columns: 1fr; }
+      .how-grid { grid-template-columns: 1fr; }
+      .how-grid::before { display: none; }
+      .hero-stats { gap: 1.5rem; flex-wrap: wrap; }
+      .accuracy-strip { flex-direction: column; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="neural-canvas"></canvas>
+
+  <!-- Navigation -->
+  <nav class="nav">
+    <a href="index.html" class="nav-logo">
+      <div class="nav-logo-icon"></div>
+      <span class="nav-logo-text">DEEP<span>SHIELD</span></span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html" class="active">Home</a></li>
+      <li><a href="detect.html">Detect</a></li>
+      <li><a href="dashboard.html">Dashboard</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="detect.html" class="nav-cta">LAUNCH APP</a></li>
+    </ul>
+    <div class="nav-toggle">
+      <span></span><span></span><span></span>
+    </div>
+  </nav>
+
+  <div class="page-wrapper">
+
+    <!-- ── HERO ── -->
+    <section class="hero">
+      <div class="hero-rings">
+        <div class="ring"></div>
+        <div class="ring"></div>
+        <div class="ring"></div>
+      </div>
+
+      <div class="hero-content">
+        <div class="hero-eyebrow">
+          ● POWERED BY DEEP LEARNING &amp; COMPUTER VISION
+        </div>
+
+        <h1 class="hero-title">
+          <span class="line1">AI DEEPFAKE</span>
+          <span class="line2">DETECTION SYSTEM</span>
+        </h1>
+
+        <p class="hero-subtitle">
+          <span>Detect Reality.</span> Trust Intelligence.
+        </p>
+
+        <div class="hero-actions">
+          <a href="detect.html" class="btn btn-primary">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+            TRY DETECTION
+          </a>
+          <a href="about.html" class="btn btn-ghost">LEARN MORE</a>
+        </div>
+
+        <div class="hero-stats">
+          <div class="hero-stat">
+            <div class="hero-stat-num" id="stat-1">98.7%</div>
+            <div class="hero-stat-label">Accuracy Rate</div>
+          </div>
+          <div class="hero-stat">
+            <div class="hero-stat-num" id="stat-2">50ms</div>
+            <div class="hero-stat-label">Detection Speed</div>
+          </div>
+          <div class="hero-stat">
+            <div class="hero-stat-num" id="stat-3">12K+</div>
+            <div class="hero-stat-label">Scans Performed</div>
+          </div>
+          <div class="hero-stat">
+            <div class="hero-stat-num" id="stat-4">8</div>
+            <div class="hero-stat-label">AI Models</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <hr class="neon-divider" />
+
+    <!-- ── ACCURACY STRIP ── -->
+    <div class="section" style="padding-top: 4rem; padding-bottom: 0;">
+      <div class="accuracy-strip animate-in">
+        <span class="accuracy-label">CNN MODEL ACCURACY</span>
+        <div class="accuracy-bar-wrap"><div class="accuracy-bar" style="width: 0%;" id="acc-bar1"></div></div>
+        <span class="accuracy-value">98.7%</span>
+      </div>
+      <div class="accuracy-strip animate-in animate-delay-1">
+        <span class="accuracy-label">FACE SWAP DETECTION</span>
+        <div class="accuracy-bar-wrap"><div class="accuracy-bar" style="width: 0%; background: linear-gradient(90deg, var(--purple), var(--cyan));" id="acc-bar2"></div></div>
+        <span class="accuracy-value" style="color: var(--purple);">96.2%</span>
+      </div>
+      <div class="accuracy-strip animate-in animate-delay-2">
+        <span class="accuracy-label">VIDEO MANIPULATION DETECTION</span>
+        <div class="accuracy-bar-wrap"><div class="accuracy-bar" style="width: 0%; background: linear-gradient(90deg, #00cc66, var(--green));" id="acc-bar3"></div></div>
+        <span class="accuracy-value" style="color: var(--green);">94.5%</span>
+      </div>
+    </div>
+
+    <!-- ── FEATURES ── -->
+    <section class="section">
+      <div class="section-header">
+        <span class="section-label">// CAPABILITIES</span>
+        <h2 class="section-title">Powered By Advanced AI</h2>
+        <p class="section-subtitle">Multi-modal analysis combining facial biometrics, temporal consistency, and frequency domain inspection.</p>
+      </div>
+
+      <div class="features-grid">
+        <div class="card feature-card animate-in">
+          <div class="feature-icon feature-icon-cyan">🧠</div>
+          <div class="feature-title">NEURAL ANALYSIS</div>
+          <p class="feature-desc">Deep CNN architecture trained on 2M+ real/fake pairs detects subtle artifacts invisible to the human eye.</p>
+        </div>
+        <div class="card feature-card animate-in animate-delay-1">
+          <div class="feature-icon feature-icon-purple">⚡</div>
+          <div class="feature-title">REAL-TIME DETECTION</div>
+          <p class="feature-desc">Process images in under 50ms and videos frame-by-frame with temporal consistency analysis.</p>
+        </div>
+        <div class="card feature-card animate-in animate-delay-2">
+          <div class="feature-icon feature-icon-green">👁️</div>
+          <div class="feature-title">FACE VERIFICATION</div>
+          <p class="feature-desc">68-point landmark mapping with biometric verification to identify AI-generated facial features.</p>
+        </div>
+        <div class="card feature-card animate-in animate-delay-3">
+          <div class="feature-icon feature-icon-blue">🌊</div>
+          <div class="feature-title">FREQUENCY ANALYSIS</div>
+          <p class="feature-desc">FFT-based spectral decomposition reveals manipulation signatures in high-frequency components.</p>
+        </div>
+        <div class="card feature-card animate-in animate-delay-4">
+          <div class="feature-icon feature-icon-orange">📹</div>
+          <div class="feature-title">VIDEO FORENSICS</div>
+          <p class="feature-desc">Optical flow and temporal artifact detection across frames identifies inconsistent motion patterns.</p>
+        </div>
+        <div class="card feature-card animate-in animate-delay-5">
+          <div class="feature-icon feature-icon-red">🔒</div>
+          <div class="feature-title">PRIVACY FIRST</div>
+          <p class="feature-desc">All analysis runs locally. No biometric data stored. Files auto-deleted after processing.</p>
+        </div>
+      </div>
+    </section>
+
+    <hr class="neon-divider" />
+
+    <!-- ── HOW IT WORKS ── -->
+    <section class="section">
+      <div class="section-header">
+        <span class="section-label">// WORKFLOW</span>
+        <h2 class="section-title">Three Steps to Truth</h2>
+        <p class="section-subtitle">From upload to verdict in seconds — powered by a multi-stage AI pipeline.</p>
+      </div>
+
+      <div class="how-grid">
+        <div class="how-step animate-in">
+          <div class="step-num step-num-1">01</div>
+          <div class="step-title">UPLOAD MEDIA</div>
+          <p class="step-desc">Drag &amp; drop or upload any image or video. Supports JPEG, PNG, MP4, WebM up to 500MB. Webcam capture also available.</p>
+        </div>
+        <div class="how-step animate-in animate-delay-2">
+          <div class="step-num step-num-2">02</div>
+          <div class="step-title">AI ANALYSIS</div>
+          <p class="step-desc">Our 8-layer CNN pipeline extracts facial landmarks, analyzes frequency artifacts, and checks temporal consistency.</p>
+        </div>
+        <div class="how-step animate-in animate-delay-4">
+          <div class="step-num step-num-3">03</div>
+          <div class="step-title">GET VERDICT</div>
+          <p class="step-desc">Receive a confidence-scored verdict — Real or Fake — with a breakdown of detected manipulation signals.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── CTA BANNER ── -->
+    <section class="section" style="padding-top: 0;">
+      <div class="cta-banner animate-in">
+        <div style="position: relative; z-index: 1;">
+          <h2 class="cta-title">Ready to Detect <span>Deception?</span></h2>
+          <p class="cta-desc">Start verifying media authenticity with enterprise-grade AI in seconds. No signup required.</p>
+          <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+            <a href="detect.html" class="btn btn-primary">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+              START ANALYZING
+            </a>
+            <a href="dashboard.html" class="btn btn-secondary">VIEW DASHBOARD</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+      <div class="footer-inner">
+        <div>
+          <a href="index.html" class="nav-logo" style="margin-bottom: 0.5rem; display: inline-flex;">
+            <div class="nav-logo-icon"></div>
+            <span class="nav-logo-text">DEEP<span>SHIELD</span></span>
+          </a>
+          <p class="footer-brand-desc">Advanced AI deepfake detection system built for the hackathon era. Detect reality. Trust intelligence.</p>
+          <div class="footer-social">
+            <a href="#">GH</a>
+            <a href="#">LI</a>
+            <a href="#">TW</a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Product</h4>
+          <ul>
+            <li><a href="detect.html">Detect</a></li>
+            <li><a href="dashboard.html">Dashboard</a></li>
+            <li><a href="#">API Docs</a></li>
+            <li><a href="#">Pricing</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Company</h4>
+          <ul>
+            <li><a href="about.html">About</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="#">Research</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Legal</h4>
+          <ul>
+            <li><a href="#">Privacy</a></li>
+            <li><a href="#">Terms</a></li>
+            <li><a href="#">Ethics</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2025 DeepShield AI — Built for Hackathon</span>
+        <span>SYS.STATUS: <span style="color: var(--green);">ONLINE</span></span>
+      </div>
+    </footer>
+
+  </div>
+
+  <script src="js/main.js"></script>
+  <script>
+    // Animate accuracy bars on scroll
+    const accObserver = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          document.getElementById('acc-bar1').style.width = '98.7%';
+          document.getElementById('acc-bar2').style.width = '96.2%';
+          document.getElementById('acc-bar3').style.width = '94.5%';
+          document.getElementById('acc-bar1').style.transition = 'width 2s ease';
+          document.getElementById('acc-bar2').style.transition = 'width 2.3s ease 0.2s';
+          document.getElementById('acc-bar3').style.transition = 'width 2.6s ease 0.4s';
+          accObserver.disconnect();
+        }
+      });
+    }, { threshold: 0.3 });
+    const stripEl = document.querySelector('.accuracy-strip');
+    if (stripEl) accObserver.observe(stripEl);
+  </script>
+</body>
+</html>

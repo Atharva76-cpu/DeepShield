@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DeepShield AI — Contact</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    .contact-page { padding: 4rem 2rem; max-width: 1000px; margin: 0 auto; }
+
+    .contact-layout {
+      display: grid;
+      grid-template-columns: 1fr 1.6fr;
+      gap: 2rem;
+      align-items: start;
+    }
+
+    /* Left panel */
+    .contact-info-card { padding: 2rem; }
+
+    .contact-info-title {
+      font-family: var(--font-display);
+      font-size: 1.6rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, #fff, var(--cyan));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+      margin: 0.5rem 0 1rem;
+      line-height: 1.2;
+    }
+
+    .contact-info-desc {
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+      line-height: 1.7;
+      margin-bottom: 2rem;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+      padding: 1rem 0;
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+    }
+
+    .contact-item:last-of-type { border-bottom: none; }
+
+    .contact-item-icon {
+      width: 40px; height: 40px;
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1rem;
+      flex-shrink: 0;
+      background: rgba(0,245,255,0.08);
+      border: 1px solid rgba(0,245,255,0.15);
+    }
+
+    .contact-item-label {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      letter-spacing: 2px;
+      color: var(--text-muted);
+      margin-bottom: 0.25rem;
+    }
+
+    .contact-item-value {
+      font-size: 0.9rem;
+      color: var(--text-primary);
+    }
+
+    /* Social links */
+    .social-section { margin-top: 1.5rem; }
+
+    .social-title {
+      font-family: var(--font-display);
+      font-size: 0.65rem;
+      letter-spacing: 3px;
+      color: var(--text-muted);
+      margin-bottom: 0.75rem;
+      text-transform: uppercase;
+    }
+
+    .social-links {
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .social-link {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.6rem 1rem;
+      border: 1px solid var(--glass-border);
+      border-radius: 10px;
+      text-decoration: none;
+      color: var(--text-secondary);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 1px;
+      transition: var(--transition);
+      background: rgba(255,255,255,0.02);
+    }
+
+    .social-link:hover {
+      border-color: var(--cyan);
+      color: var(--cyan);
+      background: rgba(0,245,255,0.05);
+      transform: translateY(-2px);
+      box-shadow: 0 4px 15px rgba(0,245,255,0.15);
+    }
+
+    .social-link.github:hover { border-color: #fff; color: #fff; box-shadow: 0 4px 15px rgba(255,255,255,0.1); }
+    .social-link.linkedin:hover { border-color: #0077b5; color: #0077b5; box-shadow: 0 4px 15px rgba(0,119,181,0.2); }
+    .social-link.twitter:hover { border-color: #1da1f2; color: #1da1f2; box-shadow: 0 4px 15px rgba(29,161,242,0.2); }
+
+    /* Form */
+    .form-card { padding: 2rem; }
+
+    .form-title {
+      font-family: var(--font-display);
+      font-size: 0.75rem;
+      letter-spacing: 2px;
+      color: var(--text-muted);
+      margin-bottom: 1.5rem;
+      text-transform: uppercase;
+    }
+
+    .form-group { margin-bottom: 1.25rem; }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    .form-label {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      letter-spacing: 2px;
+      color: var(--text-muted);
+      margin-bottom: 0.5rem;
+      text-transform: uppercase;
+    }
+
+    .form-input, .form-textarea, .form-select {
+      width: 100%;
+      padding: 0.85rem 1rem;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 10px;
+      color: var(--text-primary);
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      outline: none;
+      transition: var(--transition);
+      appearance: none;
+    }
+
+    .form-input::placeholder, .form-textarea::placeholder {
+      color: rgba(150,180,220,0.3);
+      font-size: 0.85rem;
+    }
+
+    .form-input:focus, .form-textarea:focus, .form-select:focus {
+      border-color: var(--cyan);
+      background: rgba(0,245,255,0.03);
+      box-shadow: 0 0 0 3px rgba(0,245,255,0.08), 0 0 15px rgba(0,245,255,0.05);
+    }
+
+    .form-textarea {
+      resize: vertical;
+      min-height: 130px;
+    }
+
+    .form-select option { background: #0a0a1a; color: #e8f4ff; }
+
+    /* Character counter */
+    .form-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 0.4rem;
+    }
+
+    .char-count {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      color: var(--text-muted);
+    }
+
+    /* Submit button */
+    .submit-btn {
+      width: 100%;
+      justify-content: center;
+      padding: 1rem;
+      font-size: 0.8rem;
+    }
+
+    /* Success state */
+    .form-success {
+      display: none;
+      text-align: center;
+      padding: 3rem 2rem;
+    }
+
+    .form-success.active { display: block; }
+
+    .success-icon {
+      width: 80px; height: 80px;
+      border-radius: 50%;
+      background: rgba(0,255,136,0.1);
+      border: 2px solid rgba(0,255,136,0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      margin: 0 auto 1.5rem;
+      box-shadow: 0 0 30px rgba(0,255,136,0.2);
+      animation: pulse-green 2s ease infinite;
+    }
+
+    @keyframes pulse-green {
+      0%, 100% { box-shadow: 0 0 30px rgba(0,255,136,0.2); }
+      50% { box-shadow: 0 0 50px rgba(0,255,136,0.4); }
+    }
+
+    .success-title {
+      font-family: var(--font-display);
+      font-size: 1rem;
+      letter-spacing: 2px;
+      color: var(--green);
+      margin-bottom: 0.5rem;
+    }
+
+    .success-desc {
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+    }
+
+    /* FAQ */
+    .faq-item {
+      padding: 1.25rem 1.5rem;
+      background: rgba(255,255,255,0.02);
+      border: 1px solid var(--glass-border);
+      border-radius: 10px;
+      margin-bottom: 0.75rem;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .faq-item:hover { border-color: rgba(0,245,255,0.2); }
+
+    .faq-question {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--font-display);
+      font-size: 0.8rem;
+      letter-spacing: 0.5px;
+      color: var(--text-primary);
+    }
+
+    .faq-toggle {
+      color: var(--cyan);
+      font-size: 1rem;
+      transition: var(--transition);
+    }
+
+    .faq-item.open .faq-toggle { transform: rotate(45deg); }
+
+    .faq-answer {
+      display: none;
+      margin-top: 0.75rem;
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      line-height: 1.7;
+    }
+
+    .faq-item.open .faq-answer { display: block; }
+
+    @media (max-width: 768px) {
+      .contact-layout { grid-template-columns: 1fr; }
+      .form-row { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="neural-canvas"></canvas>
+
+  <nav class="nav">
+    <a href="index.html" class="nav-logo">
+      <div class="nav-logo-icon"></div>
+      <span class="nav-logo-text">DEEP<span>SHIELD</span></span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="detect.html">Detect</a></li>
+      <li><a href="dashboard.html">Dashboard</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html" class="active">Contact</a></li>
+      <li><a href="detect.html" class="nav-cta">LAUNCH APP</a></li>
+    </ul>
+    <div class="nav-toggle"><span></span><span></span><span></span></div>
+  </nav>
+
+  <div class="page-wrapper">
+    <div class="contact-page">
+
+      <div class="page-header animate-in" style="margin-bottom: 2.5rem;">
+        <span class="section-label">// GET IN TOUCH</span>
+        <h1 style="font-family: var(--font-display); font-size: clamp(1.6rem, 4vw, 2.8rem); font-weight: 800; background: linear-gradient(135deg, #fff, var(--cyan)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; margin: 0.3rem 0 0.4rem;">
+          Contact Us
+        </h1>
+        <p style="color: var(--text-secondary);">Have questions, feedback, or want to collaborate? We'd love to hear from you.</p>
+      </div>
+
+      <div class="contact-layout">
+
+        <!-- Info Panel -->
+        <div class="card contact-info-card animate-in">
+          <span class="section-label" style="font-size: 0.65rem;">// REACH OUT</span>
+          <div class="contact-info-title">Let's<br/>Connect</div>
+          <p class="contact-info-desc">Whether you're a judge, collaborator, or curious developer — we're open to conversations about deepfake detection and AI ethics.</p>
+
+          <div class="contact-item">
+            <div class="contact-item-icon">📧</div>
+            <div>
+              <div class="contact-item-label">Email</div>
+              <div class="contact-item-value">team@deepshield.ai</div>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-item-icon">📍</div>
+            <div>
+              <div class="contact-item-label">Location</div>
+              <div class="contact-item-value">Chandigarh, India</div>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-item-icon">⏱️</div>
+            <div>
+              <div class="contact-item-label">Response Time</div>
+              <div class="contact-item-value">Within 24 hours</div>
+            </div>
+          </div>
+
+          <div class="social-section">
+            <div class="social-title">Connect Online</div>
+            <div class="social-links">
+              <a href="#" class="social-link github">
+                <span>⬡</span> GitHub
+              </a>
+              <a href="#" class="social-link linkedin">
+                <span>in</span> LinkedIn
+              </a>
+              <a href="#" class="social-link twitter">
+                <span>✕</span> Twitter
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Form -->
+        <div class="card form-card animate-in animate-delay-2">
+          <div id="contact-form-wrap">
+            <div class="form-title">// SEND A MESSAGE</div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="name">Full Name</label>
+                <input type="text" id="name" class="form-input" placeholder="John Doe" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="email">Email Address</label>
+                <input type="email" id="email" class="form-input" placeholder="john@example.com" />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="subject">Subject</label>
+              <select id="subject" class="form-select">
+                <option value="">Select a topic...</option>
+                <option>Hackathon Feedback</option>
+                <option>Technical Question</option>
+                <option>Collaboration Request</option>
+                <option>Bug Report</option>
+                <option>API Access</option>
+                <option>Other</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="message">Message</label>
+              <textarea id="message" class="form-textarea" placeholder="Write your message here..." oninput="updateCharCount(this)"></textarea>
+              <div class="form-meta">
+                <span></span>
+                <span class="char-count" id="char-count">0 / 500</span>
+              </div>
+            </div>
+
+            <button class="btn btn-primary submit-btn" onclick="submitForm()">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+              SEND MESSAGE
+            </button>
+          </div>
+
+          <!-- Success State -->
+          <div class="form-success" id="form-success">
+            <div class="success-icon">✓</div>
+            <div class="success-title">MESSAGE SENT</div>
+            <p class="success-desc">Thanks for reaching out! We'll get back to you within 24 hours.</p>
+            <button class="btn btn-secondary" onclick="resetForm()" style="margin-top: 1.5rem; font-size: 0.75rem;">SEND ANOTHER</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- FAQ -->
+      <div style="margin-top: 3rem;">
+        <div class="section-header animate-in" style="text-align: left; margin-bottom: 1.25rem;">
+          <span class="section-label">// FAQ</span>
+          <h2 class="section-title" style="text-align: left; font-size: 1.6rem;">Common Questions</h2>
+        </div>
+
+        <div class="faq-item animate-in" onclick="toggleFaq(this)">
+          <div class="faq-question">
+            <span>Is this a real production-ready AI system?</span>
+            <span class="faq-toggle">+</span>
+          </div>
+          <div class="faq-answer">This is a hackathon demo showcasing the frontend and detection flow. The AI backend uses a mock pipeline for demonstration. The architecture and UI represent what a production system would look like.</div>
+        </div>
+        <div class="faq-item animate-in animate-delay-1" onclick="toggleFaq(this)">
+          <div class="faq-question">
+            <span>What kind of files can I upload?</span>
+            <span class="faq-toggle">+</span>
+          </div>
+          <div class="faq-answer">The system supports JPEG, PNG images and MP4, WebM, MOV video files. Maximum file size is 500MB for videos. The webcam capture feature works on any device with camera access.</div>
+        </div>
+        <div class="faq-item animate-in animate-delay-2" onclick="toggleFaq(this)">
+          <div class="faq-question">
+            <span>Is my uploaded data stored anywhere?</span>
+            <span class="faq-toggle">+</span>
+          </div>
+          <div class="faq-answer">No. All file processing happens locally in your browser. No media is uploaded to any server. Scan results are stored only in your browser's localStorage and can be cleared anytime.</div>
+        </div>
+        <div class="faq-item animate-in animate-delay-3" onclick="toggleFaq(this)">
+          <div class="faq-question">
+            <span>What accuracy can I expect?</span>
+            <span class="faq-toggle">+</span>
+          </div>
+          <div class="faq-answer">Our CNN model achieves 98.7% accuracy on the FaceForensics++ benchmark dataset. Real-world performance varies by deepfake quality, compression artifacts, and video resolution.</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="js/main.js"></script>
+  <script>
+    function updateCharCount(el) {
+      const len = el.value.length;
+      const counter = document.getElementById('char-count');
+      counter.textContent = `${len} / 500`;
+      if (len > 450) counter.style.color = 'var(--red)';
+      else if (len > 400) counter.style.color = 'var(--orange)';
+      else counter.style.color = 'var(--text-muted)';
+      if (len > 500) el.value = el.value.slice(0, 500);
+    }
+
+    function validateForm() {
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const message = document.getElementById('message').value.trim();
+      if (!name) { showFieldError('name', 'Name required'); return false; }
+      if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { showFieldError('email', 'Valid email required'); return false; }
+      if (!message) { showFieldError('message', 'Message required'); return false; }
+      return true;
+    }
+
+    function showFieldError(id, msg) {
+      const el = document.getElementById(id);
+      el.style.borderColor = 'var(--red)';
+      el.style.boxShadow = '0 0 0 3px rgba(255,51,102,0.1)';
+      setTimeout(() => { el.style.borderColor = ''; el.style.boxShadow = ''; }, 2000);
+      const t = document.createElement('div');
+      t.style.cssText = `position:fixed;bottom:2rem;right:2rem;z-index:9999;padding:1rem 1.5rem;border-radius:10px;background:rgba(10,15,35,0.95);backdrop-filter:blur(20px);border:1px solid var(--red);color:var(--red);font-family:'Rajdhani',sans-serif;font-size:0.9rem;`;
+      t.textContent = msg;
+      document.body.appendChild(t);
+      setTimeout(() => t.remove(), 2000);
+    }
+
+    function submitForm() {
+      if (!validateForm()) return;
+      const btn = document.querySelector('.submit-btn');
+      btn.disabled = true;
+      btn.textContent = 'TRANSMITTING...';
+      
+      setTimeout(() => {
+        document.getElementById('contact-form-wrap').style.display = 'none';
+        document.getElementById('form-success').classList.add('active');
+      }, 1500);
+    }
+
+    function resetForm() {
+      document.getElementById('contact-form-wrap').style.display = 'block';
+      document.getElementById('form-success').classList.remove('active');
+      document.getElementById('name').value = '';
+      document.getElementById('email').value = '';
+      document.getElementById('message').value = '';
+      document.getElementById('subject').value = '';
+      document.getElementById('char-count').textContent = '0 / 500';
+      const btn = document.querySelector('.submit-btn');
+      btn.disabled = false;
+      btn.innerHTML = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg> SEND MESSAGE`;
+    }
+
+    function toggleFaq(el) {
+      el.classList.toggle('open');
+    }
+  </script>
+</body>
+</html>

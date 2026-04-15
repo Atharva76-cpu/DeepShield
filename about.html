@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DeepShield AI — About</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    .about-page { padding: 4rem 2rem; max-width: 1100px; margin: 0 auto; }
+
+    /* Hero Banner */
+    .about-banner {
+      background: linear-gradient(135deg, rgba(0,102,255,0.08), rgba(168,85,247,0.08));
+      border: 1px solid rgba(168,85,247,0.15);
+      border-radius: 20px;
+      padding: 3.5rem;
+      margin-bottom: 3rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .about-banner::before {
+      content: '';
+      position: absolute;
+      top: -60px; right: -60px;
+      width: 240px; height: 240px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(168,85,247,0.15), transparent 70%);
+    }
+
+    .about-banner::after {
+      content: '';
+      position: absolute;
+      bottom: -60px; left: -60px;
+      width: 200px; height: 200px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(0,245,255,0.1), transparent 70%);
+    }
+
+    .about-banner-inner { position: relative; z-index: 1; max-width: 680px; }
+
+    .about-banner h1 {
+      font-family: var(--font-display);
+      font-size: clamp(1.6rem, 4vw, 2.5rem);
+      font-weight: 900;
+      background: linear-gradient(135deg, #fff 40%, var(--purple));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+      margin: 0.5rem 0 1rem;
+      letter-spacing: -0.5px;
+    }
+
+    .about-banner p {
+      color: var(--text-secondary);
+      font-size: 1rem;
+      line-height: 1.75;
+    }
+
+    /* Model architecture */
+    .arch-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+      margin-bottom: 3rem;
+    }
+
+    .arch-card { padding: 2rem; }
+
+    .arch-icon {
+      width: 48px; height: 48px;
+      border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.4rem;
+      margin-bottom: 1rem;
+    }
+
+    .arch-title {
+      font-family: var(--font-display);
+      font-size: 0.85rem;
+      letter-spacing: 1px;
+      font-weight: 700;
+      margin-bottom: 0.75rem;
+    }
+
+    .arch-desc { color: var(--text-secondary); font-size: 0.9rem; line-height: 1.7; }
+
+    /* Pipeline visual */
+    .pipeline {
+      display: flex;
+      align-items: center;
+      gap: 0;
+      overflow-x: auto;
+      padding: 1.5rem 0;
+      scrollbar-width: none;
+    }
+
+    .pipeline::-webkit-scrollbar { display: none; }
+
+    .pipe-step {
+      flex-shrink: 0;
+      text-align: center;
+      padding: 1.25rem 1rem;
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      border-radius: 12px;
+      min-width: 110px;
+      position: relative;
+    }
+
+    .pipe-step-icon { font-size: 1.5rem; margin-bottom: 0.5rem; }
+
+    .pipe-step-name {
+      font-family: var(--font-display);
+      font-size: 0.6rem;
+      letter-spacing: 1px;
+      color: var(--text-primary);
+      margin-bottom: 0.25rem;
+    }
+
+    .pipe-step-desc { font-size: 0.65rem; color: var(--text-muted); }
+
+    .pipe-arrow {
+      flex-shrink: 0;
+      width: 30px;
+      text-align: center;
+      color: var(--cyan);
+      font-size: 0.8rem;
+      opacity: 0.5;
+    }
+
+    /* Tech stack */
+    .tech-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1rem;
+    }
+
+    .tech-item {
+      padding: 1.25rem;
+      text-align: center;
+      transition: var(--transition);
+    }
+
+    .tech-item:hover { transform: translateY(-4px); border-color: var(--glass-border-hover); }
+
+    .tech-emoji { font-size: 1.75rem; margin-bottom: 0.6rem; }
+
+    .tech-name {
+      font-family: var(--font-display);
+      font-size: 0.7rem;
+      letter-spacing: 1px;
+      color: var(--text-primary);
+      margin-bottom: 0.25rem;
+    }
+
+    .tech-role { font-size: 0.75rem; color: var(--text-muted); }
+
+    /* Team */
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+
+    .team-card {
+      padding: 2rem;
+      text-align: center;
+      position: relative;
+    }
+
+    .team-avatar {
+      width: 80px; height: 80px;
+      border-radius: 50%;
+      margin: 0 auto 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      position: relative;
+    }
+
+    .team-avatar::before {
+      content: '';
+      position: absolute;
+      inset: -3px;
+      border-radius: 50%;
+      background: conic-gradient(var(--cyan), var(--purple), var(--blue), var(--cyan));
+      z-index: -1;
+      animation: rotate-slow 6s linear infinite;
+    }
+
+    .team-avatar::after {
+      content: '';
+      position: absolute;
+      inset: 2px;
+      border-radius: 50%;
+      background: var(--bg-secondary);
+      z-index: -1;
+    }
+
+    @keyframes rotate-slow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .team-name {
+      font-family: var(--font-display);
+      font-size: 0.9rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      margin-bottom: 0.3rem;
+    }
+
+    .team-role {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 2px;
+      color: var(--cyan);
+      margin-bottom: 0.75rem;
+    }
+
+    .team-bio { font-size: 0.85rem; color: var(--text-secondary); line-height: 1.65; }
+
+    .team-links {
+      display: flex;
+      justify-content: center;
+      gap: 0.5rem;
+      margin-top: 1rem;
+    }
+
+    .team-link {
+      padding: 0.3rem 0.75rem;
+      border: 1px solid var(--glass-border);
+      border-radius: 6px;
+      color: var(--text-muted);
+      text-decoration: none;
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      transition: var(--transition);
+    }
+
+    .team-link:hover { color: var(--cyan); border-color: var(--cyan); }
+
+    @media (max-width: 900px) {
+      .tech-grid { grid-template-columns: repeat(2, 1fr); }
+      .team-grid { grid-template-columns: 1fr 1fr; }
+      .arch-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 600px) {
+      .team-grid { grid-template-columns: 1fr; }
+      .tech-grid { grid-template-columns: repeat(2, 1fr); }
+      .about-banner { padding: 2rem; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="neural-canvas"></canvas>
+
+  <nav class="nav">
+    <a href="index.html" class="nav-logo">
+      <div class="nav-logo-icon"></div>
+      <span class="nav-logo-text">DEEP<span>SHIELD</span></span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="detect.html">Detect</a></li>
+      <li><a href="dashboard.html">Dashboard</a></li>
+      <li><a href="about.html" class="active">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="detect.html" class="nav-cta">LAUNCH APP</a></li>
+    </ul>
+    <div class="nav-toggle"><span></span><span></span><span></span></div>
+  </nav>
+
+  <div class="page-wrapper">
+    <div class="about-page">
+
+      <!-- Banner -->
+      <div class="about-banner animate-in">
+        <div class="about-banner-inner">
+          <span class="section-label">// PROJECT OVERVIEW</span>
+          <h1>Built to Detect What Eyes Can't See</h1>
+          <p>DeepShield AI is a hackathon-born project that harnesses the power of Convolutional Neural Networks and transformer-based architectures to detect AI-generated and manipulated media — fighting disinformation at the source.</p>
+          <div style="display: flex; gap: 1rem; margin-top: 1.5rem; flex-wrap: wrap;">
+            <a href="detect.html" class="btn btn-primary" style="font-size: 0.75rem;">TRY THE DEMO</a>
+            <a href="#" class="btn btn-ghost" style="font-size: 0.75rem;">VIEW SOURCE</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- AI Model Description -->
+      <div class="section-header animate-in" style="text-align: left; margin-bottom: 1.5rem;">
+        <span class="section-label">// THE AI MODEL</span>
+        <h2 class="section-title" style="text-align: left;">Multi-Stage Neural Pipeline</h2>
+      </div>
+
+      <div class="arch-grid">
+        <div class="card arch-card animate-in">
+          <div class="arch-icon" style="background: rgba(0,245,255,0.1); border: 1px solid rgba(0,245,255,0.2);">🧠</div>
+          <div class="arch-title">CNN FEATURE EXTRACTOR</div>
+          <p class="arch-desc">An 8-layer EfficientNet-based CNN backbone extracts spatial features from facial regions. Fine-tuned on the FaceForensics++ dataset containing 1,000+ manipulated videos.</p>
+        </div>
+        <div class="card arch-card animate-in animate-delay-1">
+          <div class="arch-icon" style="background: rgba(168,85,247,0.1); border: 1px solid rgba(168,85,247,0.2);">⚡</div>
+          <div class="arch-title">TRANSFORMER ATTENTION</div>
+          <p class="arch-desc">Self-attention layers model long-range dependencies between facial regions. Identifies inconsistencies in lighting, texture, and boundary artifacts invisible to humans.</p>
+        </div>
+        <div class="card arch-card animate-in animate-delay-2">
+          <div class="arch-icon" style="background: rgba(0,255,136,0.1); border: 1px solid rgba(0,255,136,0.2);">🌊</div>
+          <div class="arch-title">FREQUENCY ANALYSIS</div>
+          <p class="arch-desc">FFT-based spectral analysis detects GAN fingerprints in the frequency domain. Deepfakes leave unique spectral signatures that are captured by our DFT residual module.</p>
+        </div>
+        <div class="card arch-card animate-in animate-delay-3">
+          <div class="arch-icon" style="background: rgba(0,102,255,0.1); border: 1px solid rgba(0,102,255,0.2);">📹</div>
+          <div class="arch-title">TEMPORAL FUSION</div>
+          <p class="arch-desc">For video input, a GRU-based temporal module tracks frame-by-frame consistency. Unnatural blinking, lip sync errors, and motion artifacts are flagged as manipulation signals.</p>
+        </div>
+      </div>
+
+      <!-- Detection Pipeline -->
+      <div class="card animate-in" style="padding: 2rem; margin-bottom: 3rem;">
+        <div class="chart-title" style="font-family: var(--font-display); font-size: 0.75rem; letter-spacing: 2px; margin-bottom: 0.5rem;">DETECTION PIPELINE</div>
+        <div class="chart-subtitle" style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 1.5rem;">Multi-stage processing architecture</div>
+        <div class="pipeline">
+          <div class="pipe-step">
+            <div class="pipe-step-icon">📁</div>
+            <div class="pipe-step-name">INPUT</div>
+            <div class="pipe-step-desc">Image / Video</div>
+          </div>
+          <div class="pipe-arrow">→</div>
+          <div class="pipe-step" style="border-color: rgba(0,245,255,0.2);">
+            <div class="pipe-step-icon">✂️</div>
+            <div class="pipe-step-name">PREPROCESS</div>
+            <div class="pipe-step-desc">Face crop, normalize</div>
+          </div>
+          <div class="pipe-arrow">→</div>
+          <div class="pipe-step" style="border-color: rgba(168,85,247,0.2);">
+            <div class="pipe-step-icon">🧠</div>
+            <div class="pipe-step-name">CNN EXTRACT</div>
+            <div class="pipe-step-desc">Feature maps</div>
+          </div>
+          <div class="pipe-arrow">→</div>
+          <div class="pipe-step" style="border-color: rgba(0,255,136,0.2);">
+            <div class="pipe-step-icon">🌊</div>
+            <div class="pipe-step-name">FFT ANALYSIS</div>
+            <div class="pipe-step-desc">Frequency domain</div>
+          </div>
+          <div class="pipe-arrow">→</div>
+          <div class="pipe-step" style="border-color: rgba(255,140,0,0.2);">
+            <div class="pipe-step-icon">⚡</div>
+            <div class="pipe-step-name">ATTENTION</div>
+            <div class="pipe-step-desc">Transformer layer</div>
+          </div>
+          <div class="pipe-arrow">→</div>
+          <div class="pipe-step" style="border-color: rgba(0,102,255,0.2);">
+            <div class="pipe-step-icon">🎯</div>
+            <div class="pipe-step-name">CLASSIFY</div>
+            <div class="pipe-step-desc">Sigmoid output</div>
+          </div>
+          <div class="pipe-arrow">→</div>
+          <div class="pipe-step" style="border-color: rgba(0,255,136,0.3);">
+            <div class="pipe-step-icon">✅</div>
+            <div class="pipe-step-name">VERDICT</div>
+            <div class="pipe-step-desc">Real / Fake score</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tech Stack -->
+      <div class="section-header animate-in" style="text-align: left; margin-bottom: 1.5rem;">
+        <span class="section-label">// TECH STACK</span>
+        <h2 class="section-title" style="text-align: left;">Built With</h2>
+      </div>
+
+      <div class="tech-grid" style="margin-bottom: 3rem;">
+        <div class="card tech-item animate-in">
+          <div class="tech-emoji">🐍</div>
+          <div class="tech-name">PYTHON 3.11</div>
+          <div class="tech-role">Core Backend</div>
+        </div>
+        <div class="card tech-item animate-in animate-delay-1">
+          <div class="tech-emoji">🔥</div>
+          <div class="tech-name">PYTORCH</div>
+          <div class="tech-role">Deep Learning</div>
+        </div>
+        <div class="card tech-item animate-in animate-delay-2">
+          <div class="tech-emoji">👁️</div>
+          <div class="tech-name">OPENCV</div>
+          <div class="tech-role">Computer Vision</div>
+        </div>
+        <div class="card tech-item animate-in animate-delay-3">
+          <div class="tech-emoji">🤗</div>
+          <div class="tech-name">HUGGING FACE</div>
+          <div class="tech-role">Model Hub</div>
+        </div>
+        <div class="card tech-item animate-in animate-delay-1">
+          <div class="tech-emoji">⚡</div>
+          <div class="tech-name">FASTAPI</div>
+          <div class="tech-role">REST API</div>
+        </div>
+        <div class="card tech-item animate-in animate-delay-2">
+          <div class="tech-emoji">🌐</div>
+          <div class="tech-name">JAVASCRIPT</div>
+          <div class="tech-role">Frontend</div>
+        </div>
+        <div class="card tech-item animate-in animate-delay-3">
+          <div class="tech-emoji">📊</div>
+          <div class="tech-name">NUMPY/PANDAS</div>
+          <div class="tech-role">Data Science</div>
+        </div>
+        <div class="card tech-item animate-in animate-delay-4">
+          <div class="tech-emoji">🐋</div>
+          <div class="tech-name">DOCKER</div>
+          <div class="tech-role">Deployment</div>
+        </div>
+      </div>
+
+      <!-- Team -->
+      <div class="section-header animate-in" style="text-align: left; margin-bottom: 1.5rem;">
+        <span class="section-label">// THE TEAM</span>
+        <h2 class="section-title" style="text-align: left;">Built By</h2>
+      </div>
+
+      <div class="team-grid">
+        <div class="card team-card animate-in">
+          <div class="team-avatar" style="background: rgba(0,245,255,0.05);">👨‍💻</div>
+          <div class="team-name">ALEX CHEN</div>
+          <div class="team-role">AI / ML ENGINEER</div>
+          <p class="team-bio">Designed the CNN architecture and fine-tuned EfficientNet on FaceForensics++. Specialist in GAN detection and frequency-domain analysis.</p>
+          <div class="team-links">
+            <a href="#" class="team-link">GitHub</a>
+            <a href="#" class="team-link">LinkedIn</a>
+          </div>
+        </div>
+        <div class="card team-card animate-in animate-delay-2">
+          <div class="team-avatar" style="background: rgba(168,85,247,0.05);">👩‍🎨</div>
+          <div class="team-name">PRIYA SHARMA</div>
+          <div class="team-role">FRONTEND / UI</div>
+          <p class="team-bio">Crafted the cyberpunk UI, neural particle system, and scan animations. Specialist in creative frontend development and UX design.</p>
+          <div class="team-links">
+            <a href="#" class="team-link">GitHub</a>
+            <a href="#" class="team-link">LinkedIn</a>
+          </div>
+        </div>
+        <div class="card team-card animate-in animate-delay-4">
+          <div class="team-avatar" style="background: rgba(0,255,136,0.05);">👨‍🔬</div>
+          <div class="team-name">RAHUL VERMA</div>
+          <div class="team-role">BACKEND / INFRA</div>
+          <p class="team-bio">Built the FastAPI backend, model serving pipeline, and Docker deployment. Handles API rate limiting, caching, and cloud infrastructure.</p>
+          <div class="team-links">
+            <a href="#" class="team-link">GitHub</a>
+            <a href="#" class="team-link">LinkedIn</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
